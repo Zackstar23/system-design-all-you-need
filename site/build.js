@@ -57,7 +57,7 @@ content.phases.forEach((phase, i) => {
   write(`phase/${phase.slug}/index.html`, pages.phasePage({ phase, prev: content.phases[i - 1], next: content.phases[i + 1] }));
 });
 
-content.published.forEach(({ phase, lesson }, i) => {
+content.published.forEach(({ phase, lesson }) => {
   const rendered = renderer.renderLesson(lesson);
   const codeBrowser = renderer.renderCodeBrowser(lesson);
   const html = pages.lessonPage({
@@ -65,8 +65,7 @@ content.published.forEach(({ phase, lesson }, i) => {
     lesson,
     rendered,
     codeBrowser,
-    prev: content.published[i - 1],
-    next: content.published[i + 1],
+    content,
   });
   write(`learn/${phase.slug}/${lesson.slug}/index.html`, html);
 });
@@ -79,6 +78,18 @@ fs.copyFileSync(path.join(mermaidDist, 'mermaid.esm.min.mjs'), path.join(dist, '
 copyTree(path.join(mermaidDist, 'chunks/mermaid.esm.min'), path.join(dist, 'assets/mermaid/chunks/mermaid.esm.min'), (name) =>
   name.endsWith('.mjs'),
 );
+
+// Self-hosted fonts (latin subset, variable weight) and their OFL licenses.
+const FONTS = {
+  'space-grotesk': 'space-grotesk-latin-wght-normal.woff2',
+  'jetbrains-mono': 'jetbrains-mono-latin-wght-normal.woff2',
+};
+fs.mkdirSync(path.join(dist, 'assets/fonts'), { recursive: true });
+for (const [name, file] of Object.entries(FONTS)) {
+  const pkg = path.join(siteDir, 'node_modules/@fontsource-variable', name);
+  fs.copyFileSync(path.join(pkg, 'files', file), path.join(dist, 'assets/fonts', file));
+  fs.copyFileSync(path.join(pkg, 'LICENSE'), path.join(dist, 'assets/fonts', `${name}.LICENSE.txt`));
+}
 
 if (withSearch) {
   const pagefind = await import('pagefind');
