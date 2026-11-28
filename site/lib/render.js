@@ -87,12 +87,21 @@ export async function createRenderer() {
     const snippets = [];
     const lines = lesson.body.split(/\r?\n/);
     const out = [];
-    let titleDropped = false;
+    const hook = [];
+    // The H1 and the "> hook" under it move into the page header, so drop them from the body.
+    let header = 'title';
 
     for (const { line, index, inFence } of linesOutsideFences(lesson.body)) {
-      if (!inFence && !titleDropped && /^# /.test(line)) {
-        titleDropped = true;
-        continue;
+      if (!inFence && header !== 'done') {
+        if (header === 'title' && /^# /.test(line)) {
+          header = 'hook';
+          continue;
+        }
+        if (header === 'hook' && /^>\s?/.test(line)) {
+          hook.push(line.replace(/^>\s?/, ''));
+          continue;
+        }
+        if (line.trim() && header === 'hook') header = 'done';
       }
       const ref = !inFence && parseSnippetRef(line.match(SNIPPET_LINE)?.[1] ?? '');
       if (ref?.lang === 'java') {
@@ -108,7 +117,25 @@ export async function createRenderer() {
     let html = marked.parse(out.join('\n'));
     html = html.replaceAll('<table>', '<div class="table-wrap"><table>').replaceAll('</table>', '</table></div>');
     html = html.replace(/<!--SDAYN-SNIPPET-(\d+)-->/g, (_, n) => renderSnippetPair(lesson, snippets[Number(n)]));
-    return { html, toc: page.toc, hasMermaid: page.hasMermaid };
+    return {
+      html: wrapSections(html),
+      hook: hook.length ? marked.parseInline(hook.join(' ').trim()) : '',
+      toc: page.toc,
+      hasMermaid: page.hasMermaid,
+    };
+  }
+
+  // Wraps each h2 and the content under it in <section data-section="<id>">, so sections such as
+  // Break It can be styled, and adds an end marker the client uses to count sections read.
+  function wrapSections(html) {
+    const parts = html.split(/(?=<h2 id=")/);
+    return parts
+      .map((part) => {
+        const id = part.match(/^<h2 id="([^"]+)"/)?.[1];
+        if (!id) return part;
+        return `<section class="sec" data-section="${id}">\n${part}<span class="sec-end" aria-hidden="true"></span></section>\n`;
+      })
+      .join('');
   }
 
   function renderSnippetPair(lesson, pair) {
