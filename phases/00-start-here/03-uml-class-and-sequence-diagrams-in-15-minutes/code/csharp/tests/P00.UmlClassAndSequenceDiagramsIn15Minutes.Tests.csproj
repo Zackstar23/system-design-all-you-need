@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Sdayn.P00.UmlClassAndSequenceDiagramsIn15Minutes.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../src/P00.UmlClassAndSequenceDiagramsIn15Minutes.csproj" />
+  </ItemGroup>
+
+</Project>
