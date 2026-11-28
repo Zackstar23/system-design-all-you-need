@@ -171,7 +171,16 @@ The site build replaces each pair of `<!-- snippet: ... -->` lines with a Java/C
 }
 ```
 
-Exactly 6 questions: 1 pre, 3 check, 2 post. `correct` is zero-indexed. Spread correct answers across positions and keep options similar in length so the longest option isn't a giveaway. Post questions should be interview-style ("what breaks if...").
+Exactly 6 questions: 1 pre, 3 check, 2 post. `correct` is zero-indexed. Spread correct answers across positions and keep options similar in length so the longest option isn't a giveaway.
+
+Quiz rules (a reader should answer each question in one read, in under 30 seconds):
+
+- **Pre** is a warm-up the reader can guess at before reading anything. Start it with "Warm-up, just guess:". Never ask about an algorithm, term or number the lesson hasn't introduced yet.
+- **Check** questions test one idea the lesson states plainly. If a question needs arithmetic, use the same numbers as a worked example in the lesson.
+- **Post** questions are interview-style ("an interviewer asks...", "what breaks if..."), but still about one idea.
+- Questions are one or two short sentences. Options are short phrases, ideally under 40 characters.
+- No trick wording, no double negatives, no "all of the above".
+- Explanations are at most two short sentences: why the right answer is right.
 
 ### Definition of done (per lesson)
 
@@ -225,7 +234,17 @@ Write each flagship completely before the variants in its family; variants reuse
 
 ## Writing style for lessons
 
-- Plain English, short sentences, concrete numbers ("a 3-node ring moves about a third of keys" beats "moves some keys").
-- Explain *why* before *how*. Every design choice states the trade-off it accepts.
+Write for a reader who is new to the topic and reading on a phone. If they have to read a paragraph twice, rewrite it.
+
+- **Short sentences.** Aim for under 20 words. One idea per sentence, two to three sentences per paragraph.
+- **Everyday words.** Say "fits" not "overflows", "uses" not "utilises". Use a technical term only after explaining it in plain words, and add it to Key Terms.
+- **Example before rule.** Show a small worked example with real numbers first, then state the general rule.
+- **Walk through algorithms step by step** in a table (one row per step: input, state, decision, result) before showing the code. Then point out which code variable matches which table column.
+- **One topic per lesson.** Don't mix a course overview with a new algorithm without a clear heading between them.
+- **Concrete numbers.** "A 3-node ring moves about a third of keys" beats "moves some keys".
+- **Why before how.** Every design choice states the trade-off it accepts: what you gain and what it costs.
+- **Use tables and lists for structure,** prose for reasoning. Bold the one sentence per section the reader must remember.
+- **Break It shows the broken output,** not just "tests fail", so the reader sees the effect without running anything.
+- **The 2-minute interview answer is under 80 words** and sounds like something a person would say out loud.
 - No filler, no hype, no emoji.
 - Code is self-explanatory; comments only where intent isn't obvious from names.
