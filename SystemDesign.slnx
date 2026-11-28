@@ -1,2 +1,13 @@
 <Solution>
+  <Folder Name="/phases/" />
+  <Folder Name="/phases/00-start-here/" />
+  <Folder Name="/phases/00-start-here/01-how-this-course-works/" />
+  <Folder Name="/phases/00-start-here/01-how-this-course-works/code/" />
+  <Folder Name="/phases/00-start-here/01-how-this-course-works/code/csharp/" />
+  <Folder Name="/phases/00-start-here/01-how-this-course-works/code/csharp/src/">
+    <Project Path="phases/00-start-here/01-how-this-course-works/code/csharp/src/P00.HowThisCourseWorks.csproj" />
+  </Folder>
+  <Folder Name="/phases/00-start-here/01-how-this-course-works/code/csharp/tests/">
+    <Project Path="phases/00-start-here/01-how-this-course-works/code/csharp/tests/P00.HowThisCourseWorks.Tests.csproj" />
+  </Folder>
 </Solution>

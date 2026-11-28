@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Sdayn.P00.HowThisCourseWorks.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../src/P00.HowThisCourseWorks.csproj" />
+  </ItemGroup>
+
+</Project>
