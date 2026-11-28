@@ -1,0 +1,19 @@
+{
+  "name": "sdayn-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site generator for System Design All You Need.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "preview": "node serve.js"
+  },
+  "dependencies": {
+    "marked": "18.2.0",
+    "mermaid": "12.3.0",
+    "pagefind": "1.6.0",
+    "shiki": "4.6.0"
+  }
+}
