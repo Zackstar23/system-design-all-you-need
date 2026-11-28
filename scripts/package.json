@@ -1,0 +1,6 @@
+{
+  "name": "sdayn-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Repo validators. Node standard library only, so CI can run them without npm install."
+}
