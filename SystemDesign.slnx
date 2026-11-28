@@ -28,4 +28,14 @@
   <Folder Name="/phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes/code/csharp/tests/">
     <Project Path="phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes/code/csharp/tests/P00.UmlClassAndSequenceDiagramsIn15Minutes.Tests.csproj" />
   </Folder>
+  <Folder Name="/phases/06-building-blocks/" />
+  <Folder Name="/phases/06-building-blocks/06-consistent-hashing/" />
+  <Folder Name="/phases/06-building-blocks/06-consistent-hashing/code/" />
+  <Folder Name="/phases/06-building-blocks/06-consistent-hashing/code/csharp/" />
+  <Folder Name="/phases/06-building-blocks/06-consistent-hashing/code/csharp/src/">
+    <Project Path="phases/06-building-blocks/06-consistent-hashing/code/csharp/src/P06.ConsistentHashing.csproj" />
+  </Folder>
+  <Folder Name="/phases/06-building-blocks/06-consistent-hashing/code/csharp/tests/">
+    <Project Path="phases/06-building-blocks/06-consistent-hashing/code/csharp/tests/P06.ConsistentHashing.Tests.csproj" />
+  </Folder>
 </Solution>

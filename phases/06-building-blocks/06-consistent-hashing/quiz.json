@@ -1,0 +1,48 @@
+{
+  "lesson": "06-consistent-hashing",
+  "title": "Consistent hashing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Warm-up, just guess: you add a 5th server to a 4-server cache. How many keys should have to move?",
+      "options": ["None of them", "About 1 in 5", "About 4 in 5", "All of them"],
+      "correct": 1,
+      "explanation": "The new server should take over about its fair share, which is 1 in 5. Simple modulo hashing moves about 4 in 5 instead."
+    },
+    {
+      "stage": "check",
+      "question": "On the 0 to 99 ring, servers sit at 10, 45 and 80. Which server owns a key at 85?",
+      "options": ["The server at 80", "The server at 10", "The server at 45", "No server owns it"],
+      "correct": 1,
+      "explanation": "Going clockwise from 85 passes 99 and wraps to 0. The first server after that is at 10."
+    },
+    {
+      "stage": "check",
+      "question": "You add server D at 60 to that ring. Which keys move?",
+      "options": ["Keys from 46 to 60", "Every key on the ring", "Keys from 0 to 10", "Keys from 81 to 99"],
+      "correct": 0,
+      "explanation": "D sits between B at 45 and C at 80. It takes only the keys from 46 to 60, all from C."
+    },
+    {
+      "stage": "check",
+      "question": "Why does each server get 100 virtual nodes instead of 1?",
+      "options": ["Lookups become faster", "Fewer keys are stored", "Hashing gets cheaper", "Keys spread more evenly"],
+      "correct": 3,
+      "explanation": "Many small slices even out the random gaps between points. With 1 point, one server held 4,616 keys and another 233."
+    },
+    {
+      "stage": "post",
+      "question": "An interviewer asks what happens to the keys when one cache server dies. What do you say?",
+      "options": ["Every key gets a new server", "The ring is rebuilt from scratch", "Only its keys move to neighbours", "All lookups fail until it's back"],
+      "correct": 2,
+      "explanation": "Its points leave the ring, so its keys go to the next servers clockwise. Every other key stays where it was."
+    },
+    {
+      "stage": "post",
+      "question": "What breaks if each server has only one point on the ring?",
+      "options": ["Some servers get far more keys", "Lookups stop wrapping around", "Adding a server moves every key", "Keys get hashed differently"],
+      "correct": 0,
+      "explanation": "The gaps between single points are random, so slices are badly sized. In the demo one server got about 20 times more keys than another."
+    }
+  ]
+}

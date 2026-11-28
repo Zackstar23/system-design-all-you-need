@@ -144,7 +144,7 @@ Total: 179 lessons in 12 phases.
 | 03 | Caching strategies | `phases/06-building-blocks/03-caching-strategies` |  | planned |
 | 04 | Cache server | `phases/06-building-blocks/04-cache-server` |  | planned |
 | 05 | CDN and HTTP caching | `phases/06-building-blocks/05-cdn-and-http-caching` |  | planned |
-| 06 | Consistent hashing | `phases/06-building-blocks/06-consistent-hashing` | yes | planned |
+| 06 | Consistent hashing | `phases/06-building-blocks/06-consistent-hashing` | yes | done |
 | 07 | Rate limiter service | `phases/06-building-blocks/07-rate-limiter-service` | yes | planned |
 | 08 | Unique ID generator | `phases/06-building-blocks/08-unique-id-generator` |  | planned |
 | 09 | Key-value store part 1: WAL | `phases/06-building-blocks/09-key-value-store-part-1-wal` |  | planned |
