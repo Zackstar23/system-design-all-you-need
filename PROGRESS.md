@@ -28,16 +28,18 @@ Set by the maintainer. ROADMAP.md says what each lesson is; this says what to wr
 
 ## Next up
 
-- Phase 6, lesson 06: Consistent hashing (flagship: stop after opening its PR and wait for review).
+- Waiting for review of the consistent hashing flagship PR.
+- After it's approved: Phase 6, lesson 07, Rate limiter service (flagship, first lesson with `compose.yaml`; stop after opening its PR).
 
 ## Open questions
 
-- PRs can't be opened or merged from the working machine yet: the GitHub CLI (`gh`) isn't installed and there's no API token. Branches are pushed and CI results are read from the public API; the maintainer opens and merges PRs until `gh` is set up.
+- None right now. (`gh` is installed and signed in, so PRs are opened and merged from the working machine.)
 
 ## Log
 
 | Date | Lesson | PR | Notes |
 | --- | --- | --- | --- |
 | 2026-11-28 | p00/01 How this course works | #1, #3 | Sample lesson from scaffolding; rewritten for the new writing and quiz rules in #3. |
-| 2026-11-28 | p00/02 Environment setup | [branch](https://github.com/Zackstar23/system-design-all-you-need/compare/main...lesson/p00-02-environment-setup?expand=1) | Setup checker that parses tool versions and compares them numerically. Break It: compare as text. CI green. Waiting for a PR to be opened. |
-| 2026-11-28 | p00/03 UML class and sequence diagrams in 15 minutes | [branch](https://github.com/Zackstar23/system-design-all-you-need/compare/main...lesson/p00-03-uml-class-and-sequence-diagrams-in-15-minutes?expand=1) | Coffee-shop checkout whose trace output matches the sequence diagram. Break It: drop the defensive copy behind the composition diamond. Stacked on the p00/02 branch. |
+| 2026-11-28 | p00/02 Environment setup | #4 | Setup checker that parses tool versions and compares them numerically. Break It: compare as text. Merged. |
+| 2026-11-28 | p00/03 UML class and sequence diagrams in 15 minutes | #5 | Coffee-shop checkout whose trace output matches the sequence diagram. Break It: drop the defensive copy behind the composition diamond. Merged. |
+| 2026-11-28 | p06/06 Consistent hashing (flagship) | PR_LINK | In-process hash ring with virtual nodes and a modulo baseline; SHA-256 positions match across Java and C#. Break It script runs 1 virtual node per server. Decision: in-process, no compose.yaml (agreed with the maintainer). Waiting for review. |
