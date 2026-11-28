@@ -10,4 +10,13 @@
   <Folder Name="/phases/00-start-here/01-how-this-course-works/code/csharp/tests/">
     <Project Path="phases/00-start-here/01-how-this-course-works/code/csharp/tests/P00.HowThisCourseWorks.Tests.csproj" />
   </Folder>
+  <Folder Name="/phases/00-start-here/02-environment-setup/" />
+  <Folder Name="/phases/00-start-here/02-environment-setup/code/" />
+  <Folder Name="/phases/00-start-here/02-environment-setup/code/csharp/" />
+  <Folder Name="/phases/00-start-here/02-environment-setup/code/csharp/src/">
+    <Project Path="phases/00-start-here/02-environment-setup/code/csharp/src/P00.EnvironmentSetup.csproj" />
+  </Folder>
+  <Folder Name="/phases/00-start-here/02-environment-setup/code/csharp/tests/">
+    <Project Path="phases/00-start-here/02-environment-setup/code/csharp/tests/P00.EnvironmentSetup.Tests.csproj" />
+  </Folder>
 </Solution>

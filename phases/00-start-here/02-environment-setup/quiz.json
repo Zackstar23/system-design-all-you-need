@@ -1,0 +1,48 @@
+{
+  "lesson": "02-environment-setup",
+  "title": "Environment setup",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Warm-up, just guess: which version is newer, 9.0.300 or 10.0.100?",
+      "options": ["9.0.300", "10.0.100", "They're the same", "You can't tell"],
+      "correct": 1,
+      "explanation": "The major numbers decide first, and 10 is bigger than 9. So 10.0.100 is newer, even though 300 is bigger than 100."
+    },
+    {
+      "stage": "check",
+      "question": "Which command prints your .NET SDK version?",
+      "options": ["java -version", "node --version", "dotnet --version", "docker compose version"],
+      "correct": 2,
+      "explanation": "dotnet --version prints just the SDK version, like 10.0.102."
+    },
+    {
+      "stage": "check",
+      "question": "The minimum is 10.0.100 and you have exactly 10.0.100. What does the checker say?",
+      "options": ["TOO OLD", "MISSING", "It crashes", "OK"],
+      "correct": 3,
+      "explanation": "Equal versions compare as 0, which isn't below 0. Exactly the minimum is new enough."
+    },
+    {
+      "stage": "check",
+      "question": "You compare 9.0.300 with 10.0.100. Which part decides the answer?",
+      "options": ["The major numbers, 9 and 10", "The patch numbers, 300 and 100", "The first character of each", "The length of each version"],
+      "correct": 0,
+      "explanation": "Major is compared first, and 9 and 10 already differ. The minor and patch numbers are never looked at."
+    },
+    {
+      "stage": "post",
+      "question": "An interviewer asks how to store app versions so they sort correctly. What do you say?",
+      "options": ["As one text string", "As three numbers", "As a date", "As one decimal number"],
+      "correct": 1,
+      "explanation": "Major, minor and patch as separate numbers compare correctly part by part. Text sorts 9.0 after 10.0."
+    },
+    {
+      "stage": "post",
+      "question": "What breaks if you compare versions as text?",
+      "options": ["9.0.300 looks newer than 10.0.100", "Every tool shows as MISSING", "v2.40.3 can't be read", "Equal versions stop matching"],
+      "correct": 0,
+      "explanation": "Text compares the first characters, and 9 comes after 1. So an old .NET 9 passes a check for .NET 10."
+    }
+  ]
+}

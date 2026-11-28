@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Sdayn.P00.EnvironmentSetup.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../src/P00.EnvironmentSetup.csproj" />
+  </ItemGroup>
+
+</Project>
