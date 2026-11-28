@@ -16,7 +16,7 @@
         "Long lessons are optional, so their minutes are not counted",
         "The budget is only a soft target and is never checked",
         "It makes the planner run faster on very large roadmaps",
-        "Without it, a lesson longer than the budget could never be placed"
+        "Otherwise a lesson over the budget could never be placed"
       ],
       "correct": 3,
       "explanation": "If an empty day refused a lesson that is over budget, no day could ever take it. The planner would then have to drop the lesson or loop forever. Letting an empty day accept any lesson guarantees progress."
@@ -25,7 +25,7 @@
       "stage": "check",
       "question": "What does the Break It section ask you to do in every lesson?",
       "options": [
-        "Cause a specific failure on purpose and observe what happens",
+        "Cause a failure on purpose and watch what happens",
         "Delete the tests and confirm the build still passes",
         "Rewrite the Java version in C# without looking at it",
         "Benchmark the code and report the slowest method"
@@ -39,7 +39,7 @@
       "options": [
         "Every line, translated word for word between the languages",
         "Only the class names, since the tests may differ by language",
-        "The classes, the test cases and the console output they print",
+        "The classes, test cases and console output they print",
         "Only the console output, since the design may differ freely"
       ],
       "correct": 2,
@@ -63,7 +63,7 @@
       "options": [
         "Lessons longer than the budget are silently dropped",
         "The planner throws when it receives an empty list",
-        "A lesson that fills the day exactly moves to the next day",
+        "A lesson filling the day exactly moves to the next",
         "Days are numbered from zero instead of from one"
       ],
       "correct": 2,
