@@ -55,4 +55,10 @@ http
     res.writeHead(found ? 200 : 404, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
   })
+  .on('error', (err) => {
+    if (err.code !== 'EADDRINUSE') throw err;
+    console.error(`Port ${port} is already in use, probably by another preview server.`);
+    console.error(`Stop it, or pick another port: PORT=${port + 1} npm run preview`);
+    process.exit(1);
+  })
   .listen(port, () => console.log(`Previewing site/dist at http://localhost:${port}${base}`));
