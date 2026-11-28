@@ -1,0 +1,48 @@
+{
+  "lesson": "03-uml-class-and-sequence-diagrams-in-15-minutes",
+  "title": "UML class and sequence diagrams in 15 minutes",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Warm-up, just guess: what does a sequence diagram show?",
+      "options": ["The database tables", "The fields of every class", "The order calls happen in", "Which classes inherit"],
+      "correct": 2,
+      "explanation": "A sequence diagram shows objects sending messages, with time running down the page. Class diagrams show fields and inheritance."
+    },
+    {
+      "stage": "check",
+      "question": "There's a filled diamond between Order and OrderLine. What does it mean?",
+      "options": ["Order owns its lines", "OrderLine extends Order", "Order calls OrderLine once", "They're in the same file"],
+      "correct": 0,
+      "explanation": "A filled diamond is composition: the lines belong to that order only. In code, the order keeps its own copy of the list."
+    },
+    {
+      "stage": "check",
+      "question": "Which arrow means a class implements an interface?",
+      "options": ["Solid line, filled diamond", "Dashed line, hollow triangle", "Solid line, open arrow", "Dashed line, open arrow"],
+      "correct": 1,
+      "explanation": "A dashed line with a hollow triangle is realization. CardPayment points at PaymentMethod this way."
+    },
+    {
+      "stage": "check",
+      "question": "In the checkout sequence, what is the first thing Checkout asks Order for?",
+      "options": ["pay($7.50)", "approved", "name()", "total()"],
+      "correct": 3,
+      "explanation": "Checkout needs the amount before it can charge anyone. So step 2 is total(), and pay comes after."
+    },
+    {
+      "stage": "post",
+      "question": "An interviewer says \"walk me through your design\". What do you draw first?",
+      "options": ["Every class and every getter", "The core classes and links", "A sequence for every flow", "The database schema"],
+      "correct": 1,
+      "explanation": "Start with five to eight core classes and how they connect. Then add one sequence diagram for the most important flow."
+    },
+    {
+      "stage": "post",
+      "question": "What breaks if Order keeps the caller's list instead of copying it?",
+      "options": ["Order 1's lines change later", "The program won't compile", "Card payments are declined", "The trace prints twice"],
+      "correct": 0,
+      "explanation": "Both orders share one list, so clearing it for order 2 changes order 1 too. The card is then charged the wrong amount."
+    }
+  ]
+}

@@ -19,4 +19,13 @@
   <Folder Name="/phases/00-start-here/02-environment-setup/code/csharp/tests/">
     <Project Path="phases/00-start-here/02-environment-setup/code/csharp/tests/P00.EnvironmentSetup.Tests.csproj" />
   </Folder>
+  <Folder Name="/phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes/" />
+  <Folder Name="/phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes/code/" />
+  <Folder Name="/phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes/code/csharp/" />
+  <Folder Name="/phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes/code/csharp/src/">
+    <Project Path="phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes/code/csharp/src/P00.UmlClassAndSequenceDiagramsIn15Minutes.csproj" />
+  </Folder>
+  <Folder Name="/phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes/code/csharp/tests/">
+    <Project Path="phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes/code/csharp/tests/P00.UmlClassAndSequenceDiagramsIn15Minutes.Tests.csproj" />
+  </Folder>
 </Solution>

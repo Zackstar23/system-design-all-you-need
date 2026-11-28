@@ -28,7 +28,7 @@ Set by the maintainer. ROADMAP.md says what each lesson is; this says what to wr
 
 ## Next up
 
-- Phase 0, lesson 03: UML class and sequence diagrams in 15 minutes.
+- Phase 6, lesson 06: Consistent hashing (flagship: stop after opening its PR and wait for review).
 
 ## Open questions
 
@@ -39,4 +39,5 @@ Set by the maintainer. ROADMAP.md says what each lesson is; this says what to wr
 | Date | Lesson | PR | Notes |
 | --- | --- | --- | --- |
 | 2026-11-28 | p00/01 How this course works | #1, #3 | Sample lesson from scaffolding; rewritten for the new writing and quiz rules in #3. |
-| 2026-11-28 | p00/02 Environment setup | [branch](https://github.com/Zackstar23/system-design-all-you-need/compare/main...lesson/p00-02-environment-setup?expand=1) | Setup checker that parses tool versions and compares them numerically. Break It: compare as text. Waiting for a PR to be opened. |
+| 2026-11-28 | p00/02 Environment setup | [branch](https://github.com/Zackstar23/system-design-all-you-need/compare/main...lesson/p00-02-environment-setup?expand=1) | Setup checker that parses tool versions and compares them numerically. Break It: compare as text. CI green. Waiting for a PR to be opened. |
+| 2026-11-28 | p00/03 UML class and sequence diagrams in 15 minutes | [branch](https://github.com/Zackstar23/system-design-all-you-need/compare/main...lesson/p00-03-uml-class-and-sequence-diagrams-in-15-minutes?expand=1) | Coffee-shop checkout whose trace output matches the sequence diagram. Break It: drop the defensive copy behind the composition diamond. Stacked on the p00/02 branch. |
