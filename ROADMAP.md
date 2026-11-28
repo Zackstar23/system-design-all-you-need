@@ -9,7 +9,7 @@ Total: 179 lessons in 12 phases.
 | # | Lesson | Folder | Flagship | Status |
 | --- | --- | --- | --- | --- |
 | 01 | How this course works | `phases/00-start-here/01-how-this-course-works` |  | done |
-| 02 | Environment setup | `phases/00-start-here/02-environment-setup` |  | planned |
+| 02 | Environment setup | `phases/00-start-here/02-environment-setup` |  | done |
 | 03 | UML class and sequence diagrams in 15 minutes | `phases/00-start-here/03-uml-class-and-sequence-diagrams-in-15-minutes` |  | planned |
 
 ## Phase 1: OOP and SOLID (9 lessons, track: lld)
