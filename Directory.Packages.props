@@ -1,0 +1,13 @@
+<Project>
+  <!--
+    xunit.v3 stays on 3.x with the VSTest runner so that "dotnet test SystemDesign.slnx"
+    and "dotnet test <tests folder>" keep working. xunit.v3 4.x requires
+    Microsoft.Testing.Platform, which on .NET 10 only accepts the solution or project
+    through the solution and project flags of dotnet test.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="xunit.v3" Version="3.2.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+</Project>
