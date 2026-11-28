@@ -11,112 +11,136 @@ time_minutes: 15
 
 # How this course works
 
-> You learn a design by building it, running it and breaking it, not by reading about it.
+> You learn a design by building it, running it and breaking it, not just by reading about it.
 
 ## Learning Objectives
 
-- Describe the 12 phases and where the LLD and HLD tracks meet.
-- Follow the loop every lesson uses: problem, concept, build, run, break, interview.
-- Find a lesson's Java and C# code, then run its entry point and tests.
-- Spot a boundary bug by breaking code on purpose and reading the failing tests.
-- Plan a study schedule with the planner you build in this lesson.
+- Name the two tracks of the course: LLD and HLD.
+- List the sections every lesson has, in order.
+- Run a lesson's code and tests in Java or C#.
+- Break a small program on purpose and see the tests catch it.
+- Explain one simple design choice and what it costs.
 
 ## The Problem
 
-Most system design prep is reading. You read that consistent hashing "moves fewer keys" and nod. Then in the interview you can't say how many keys move, or why. Reading builds recognition, but interviews test recall and reasoning under follow-up questions.
+Most system design prep is reading. You read "consistent hashing moves fewer keys" and it makes sense. Then an interviewer asks "how many keys move, and why?" and you get stuck.
 
-This course has one rule to fix that: every idea is code you run. In this first lesson the code is small, a study planner that splits the roadmap into days that fit your time budget. It takes two minutes to read, and it has a real edge case for you to break.
+Reading helps you recognise an idea. Interviews ask you to explain it and defend it. To do that, you need to have built it.
 
-Requirements for the planner:
-
-- Input: lessons in roadmap order, each with a length in minutes, and a daily budget in minutes.
-- Output: numbered days, each holding lessons whose total stays within the budget.
-- A lesson is never split across days. A lesson longer than the budget gets a day to itself.
-- Lessons are never reordered, because prerequisites must come first.
-- A budget or lesson length of zero or less is rejected.
+So this course has one rule: **every idea is code you run.** This first lesson shows you how the course is laid out, then lets you try that rule on a tiny program.
 
 ## The Concept
 
-### The map
+### What you'll learn
 
-The course has 179 lessons in 12 phases:
+The course has 179 lessons in 12 phases, split into two tracks.
 
-- **Phases 1 to 4 are the LLD track:** classes, patterns and concurrency, then interview problems such as a vending machine or BookMyShow.
-- **Phases 5 to 9 are the HLD track:** fundamentals first, then building blocks you write yourself (a rate limiter, a consistent hash ring, a small message queue), then case studies built from those blocks.
-- **Phase 10** is interview practice.
-- **Phase 11** applies everything to AI systems.
+| Track | Phases | What it covers | Example |
+| --- | --- | --- | --- |
+| LLD (Low-Level Design) | 1 to 4 | Classes and code inside one program | Design a vending machine |
+| HLD (High-Level Design) | 5 to 9 | Many servers working together | Design WhatsApp |
 
-```mermaid
-flowchart LR
-    P0[0 Start here] --> P1[1 OOP and SOLID] --> P2[2 Design patterns] --> P3[3 Concurrency] --> P4[4 LLD problems]
-    P0 --> P5[5 HLD fundamentals] --> P6[6 Building blocks] --> P7[7 Data at scale] --> P8[8 Microservices] --> P9[9 HLD case studies]
-    P4 --> P10[10 Interview mode]
-    P9 --> P10
-    P9 --> P11[11 AI systems]
-```
-
-You can follow one track on its own. If you take the HLD track, don't skip Phase 6: the Phase 9 case studies reuse its components.
-
-### The lesson loop
-
-Every lesson has the same sections in the same order:
+Phase 0 (this one) is the start for both. Phase 10 is interview practice. Phase 11 applies everything to AI systems.
 
 ```mermaid
 flowchart LR
-    A[The Problem] --> B[The Concept] --> C[Build It] --> D[Run It] --> E[Break It] --> F[Interview Angle] --> G[Exercises]
-    E -. fix and rerun .-> D
+    P0[0 Start here] --> LLD[1 to 4: LLD track]
+    P0 --> HLD[5 to 9: HLD track]
+    LLD --> P10[10 Interview mode]
+    HLD --> P10
+    HLD --> P11[11 AI systems]
 ```
 
-| Section | What it gives you |
+You can take just one track. If you take HLD, don't skip Phase 6: the case studies in Phase 9 are built from the parts you make there.
+
+### How every lesson is laid out
+
+Every lesson has the same sections, in the same order, so you always know where you are.
+
+| Section | What you do there |
 | --- | --- |
-| The Problem | Why the topic matters, with requirements |
-| The Concept | The intuition and diagrams, before any code |
-| Build It | The code, simplest version first, Java and C# side by side |
-| Run It | The commands and the exact output to expect |
-| Break It | A failure to cause on purpose, and what to watch for |
-| Interview Angle | How it's asked, the follow-ups and a 2-minute answer |
-| Exercises | One easy, one medium and one hard extension |
+| The Problem | See why the topic matters |
+| The Concept | Understand the idea, with diagrams, before any code |
+| Build It | Read the code, built up step by step |
+| Run It | Run it and compare with the expected output |
+| Break It | Change one thing so it fails, and see what happens |
+| Interview Angle | Learn how it's asked, and a short answer to practise |
+| Exercises | Try three extensions: easy, medium, hard |
 
-### Two languages, one design
+There are short quiz questions along the way: one at the start, three in the middle and two at the end. The first one is just a warm-up: guess, then find out.
 
-Each lesson's `code/java` and `code/csharp` folders hold the same classes and the same tests, with mirrored names, and both print the same output. Pick the language you interview in. Read the other one when you want to see how each language handles the same idea, such as `Optional` against nullable types, or `ExecutorService` against `Task`.
+### Java and C#
 
-### Quizzes
+Every lesson has both a Java version and a C# version. They have the same classes, the same tests and print the same output. Use the toggle at the top of the page to pick the language you interview in.
 
-Each lesson has six questions: one before you start, to show what you already know, three checks during the lesson, and two interview-style questions at the end. Your answers and progress are saved only in your own browser.
+### The tiny program in this lesson: a study planner
+
+To practise "build, run, break", this lesson uses a small program. You give it:
+
+- a list of lessons, each with a length in minutes, and
+- how many minutes you can study per day.
+
+It tells you which lessons to do on which day.
+
+The rules are simple:
+
+1. Keep lessons in roadmap order. Earlier lessons teach things later ones need.
+2. Never split a lesson across two days.
+3. Never go over the daily minutes, unless one lesson alone is longer than that. Then it gets a day to itself.
+
+**How it decides.** It takes lessons one at a time. If the next lesson fits in today's remaining time, it goes in today. If it doesn't fit, today is finished and the lesson starts a new day.
+
+Here it is with **35 minutes a day** and Phase 0's three lessons:
+
+| Lesson | Minutes | Today so far | Fits in 35? | Goes to |
+| --- | --- | --- | --- | --- |
+| How this course works | 15 | 0 | 0 + 15 = 15, yes | Day 1 |
+| Environment setup | 20 | 15 | 15 + 20 = 35, yes | Day 1 |
+| UML diagrams | 15 | 35 | 35 + 15 = 50, no | Day 2 |
+
+Notice the second row: 35 is exactly the limit, and that still counts as fitting. Remember that row, because you'll break it later.
+
+**The trade-off.** Sticking to roadmap order sometimes uses an extra day. With 30 minutes a day and lessons of 20, 20, 10 and 10 minutes:
+
+| Lesson | Today so far | Fits in 30? | Goes to |
+| --- | --- | --- | --- |
+| 20 min | 0 | yes (20) | Day 1 |
+| 20 min | 20 | no (40) | Day 2 |
+| 10 min | 20 | yes (30) | Day 2 |
+| 10 min | 30 | no (40) | Day 3 |
+
+That's 3 days. If you shuffled the lessons into (20 + 10) and (20 + 10), you'd need only 2. But shuffling could put a lesson before the one it depends on, so the planner accepts the extra day. Every design choice in this course is like this: you gain something and you pay for it.
 
 ## Build It
 
-### Step 1: a lesson with a length
+### Step 1: a lesson
 
-The smallest piece is a lesson: a title and a positive number of minutes. Both versions check the values in the constructor, so an invalid lesson can never exist.
+A lesson is just a title and a number of minutes. The minutes must be more than zero, so the code refuses to create a lesson with 0 or negative minutes.
 
 <!-- snippet: java/Lesson.java#lesson -->
 <!-- snippet: csharp/Lesson.cs#lesson -->
 
-Java checks the values in a compact record constructor. C# uses a positional record whose property initializers throw on bad values. The rule is the same, and each version uses its own language's idiom.
+### Step 2: the planner
 
-### Step 2: fill days greedily
+This is the "how it decides" rule from above, in code. Read it next to the table:
 
-Walk through the lessons in order, keeping a running total for today. If the next lesson would take today over the budget, and today already has a lesson in it, close today and start a new day. Then add the lesson.
+- `usedToday` is the "Today so far" column.
+- `overflows` is the "Fits?" column, flipped: it's `true` when the lesson does **not** fit.
+- `!today.isEmpty()` (in C#, `today.Count > 0`) handles the long-lesson rule: an empty day always takes the next lesson, even a long one. Without this, a lesson longer than the daily minutes could never be placed anywhere.
 
 <!-- snippet: java/StudyPlanner.java#plan -->
 <!-- snippet: csharp/StudyPlanner.cs#plan -->
 
-The "today already has a lesson" check is what lets a 45-minute lesson land in a 30-minute day. An empty day always accepts the next lesson, so the planner never drops a lesson or gets stuck on one.
-
-The trade-off is that filling in order doesn't always use the fewest days. With a 30-minute budget and lessons of 20, 20, 10 and 10 minutes, the greedy planner needs 3 days: [20], [20, 10] and [10]. Reordering them as [20, 10] and [20, 10] would need only 2. But reordering can put a lesson before its prerequisites, so the planner accepts the extra day.
-
 ## Run It
+
+Run it in your language:
 
 ```bash
 ./gradlew :p00-01-how-this-course-works:run
-./gradlew :p00-01-how-this-course-works:test
 dotnet run --project phases/00-start-here/01-how-this-course-works/code/csharp/src
-dotnet test phases/00-start-here/01-how-this-course-works/code/csharp/tests
 ```
 
-Both entry points print:
+You should see the same plan as the first table:
 
 ```text
 Study plan: 3 lessons, 35 minutes a day
@@ -125,45 +149,61 @@ Day 2 (15 min): UML class and sequence diagrams in 15 minutes
 Total: 2 days, 50 minutes
 ```
 
-Both test suites run the same 7 tests, and all 7 should pass.
+Then run the tests. All 7 should pass:
+
+```bash
+./gradlew :p00-01-how-this-course-works:test
+dotnet test phases/00-start-here/01-how-this-course-works/code/csharp/tests
+```
 
 ## Break It
 
-In `StudyPlanner.java` or `StudyPlanner.cs`, change `>` to `>=` in the overflow check. Then run the tests again.
+Open `StudyPlanner.java` or `StudyPlanner.cs` and find the line that sets `overflows`. Change `>` to `>=`. Now "exactly 35 minutes" counts as **not** fitting.
 
-Two tests fail in both languages: `lessonsThatFitExactlyShareOneDay` and `keepsRoadmapOrderInsteadOfPacking`. The planner now closes a day whenever a lesson would fill it exactly, so 15 + 20 minutes in a 35-minute day becomes two days. Run the entry point and Phase 0 now takes 3 days instead of 2.
+Run the program again. Environment setup now moves to its own day, and the plan takes 3 days instead of 2:
 
-This is an off-by-one error at a boundary, the most common bug in any kind of limit: rate limiters, connection pools, cache sizes. The tests that caught it are the ones that sit exactly on the boundary, and every lesson in this course has at least one. Change `>=` back to `>` before moving on.
+```text
+Day 1 (15 min): How this course works
+Day 2 (20 min): Environment setup
+Day 3 (15 min): UML class and sequence diagrams in 15 minutes
+```
+
+Run the tests. Two fail: `lessonsThatFitExactlyShareOneDay` and `keepsRoadmapOrderInsteadOfPacking`. They test the exact-limit case, the second row of the first table.
+
+This kind of mistake is called an **off-by-one bug**: the code is wrong only at the exact edge. It's the most common bug in anything with a limit, like rate limiters, caches and connection pools. That's why every lesson in this course tests the edges.
+
+Change `>=` back to `>` before you move on.
 
 ## Interview Angle
 
-Nobody will ask you to design a study planner, but interviewers always grade the habits this lesson practises.
+Nobody will ask you to design a study planner. But interviewers check three habits in every question, and this lesson practised all of them:
 
-- **How it's asked:** "Design X." An LLD round expects classes and working code in 45 to 90 minutes. An HLD round expects a diagram, numbers and trade-offs in about 45 minutes.
-- **Follow-ups:** "What happens at the limit?", "What if the input is empty?", "Why not pack the days more tightly?"
-- **Common mistakes:** coding before stating requirements, testing only the happy path, and naming a trade-off without saying what it costs.
-- **2-minute answer, as practice:** "I walk the lessons in roadmap order and fill each day greedily. Before adding a lesson, I check whether it would take today over the budget. If it would, and today isn't empty, I start a new day. An empty day always takes the next lesson, so a lesson longer than the budget gets its own day instead of being dropped. It runs in O(n) and keeps prerequisites in order. The cost is that it can use more days than optimal packing. Lessons of 20, 20, 10 and 10 minutes in 30-minute days take three days instead of two. I accept that because reordering would break prerequisites."
+1. **Say the rules before you code.** You listed three rules for the planner before writing it.
+2. **Test the edges.** "Exactly 35 minutes" was the edge, and it caught a real bug.
+3. **Name your trade-off.** Keeping order costs an extra day sometimes, and you can say why that's worth it.
+
+Practise saying this out loud in under a minute:
+
+> "I go through the lessons in order. If the next one fits in today's remaining time, it goes in today. Otherwise I start a new day. An empty day always takes the next lesson, so a long lesson still gets placed. This keeps lessons in order, but it can use an extra day compared with shuffling them. I accept that, because order matters more than saving a day."
 
 ## Exercises
 
-1. **Easy:** Add a maximum number of lessons per day to the planner, with a test for it in both languages.
-2. **Medium:** Let each day have its own budget, for example 90 minutes at weekends and 30 on weekdays. Change the planner's input to support that, and keep every existing test passing.
-3. **Hard:** Lessons have prerequisites, listed in their frontmatter. Write a planner that may reorder lessons to use fewer days but never schedules a lesson before its prerequisites. Compare its day count with the greedy planner's across the whole roadmap.
+1. **Easy:** Add a limit on the number of lessons per day, say 2. Add a test for it in both languages.
+2. **Medium:** Let weekends have a different budget from weekdays, for example 90 minutes on weekends and 30 on weekdays. Keep all existing tests passing.
+3. **Hard:** Let the planner reorder lessons to use fewer days, but never put a lesson before one it depends on. Compare the day count with the simple planner.
 
 ## Key Terms
 
 | Term | What people say | What it actually means |
 | --- | --- | --- |
-| LLD | "Class design" | Designing the classes, interfaces and interactions inside one program, usually with working code. |
-| HLD | "Boxes and arrows" | Designing a system of services, storage and networks, with numbers for load, latency and cost. |
-| Greedy algorithm | "Just take the next one" | An algorithm that makes the best local choice at each step and never revisits it. It's fast but not always optimal. |
-| Off-by-one | "A typo" | A boundary error where a comparison or count is wrong by exactly one, such as `>=` instead of `>`. |
-| Snippet include | "Copy-pasted code" | A marker in a lesson that pulls a named region from a tested source file, so the docs can't drift from the code. |
+| LLD | "Class design" | Designing the classes and code inside one program. |
+| HLD | "Boxes and arrows" | Designing many servers, databases and networks working together, with numbers. |
+| Trade-off | "Pros and cons" | What you gain from a choice, and what it costs you. |
+| Off-by-one bug | "A typo" | Code that's wrong only at the exact edge, like using `>=` where you meant `>`. |
+| Greedy | "Take the next one" | Making the best choice for right now and never going back to change it. Fast and simple, but not always the best overall. |
 
 ## Further Reading
 
-- [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/)
-- [xUnit.net documentation](https://xunit.net/)
-- [Gradle User Manual](https://docs.gradle.org/current/userguide/userguide.html)
-- [JEP 395: Records](https://openjdk.org/jeps/395)
-- [Mermaid documentation](https://mermaid.js.org/)
+- [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/): the Java test framework used in this course
+- [xUnit.net documentation](https://xunit.net/): the C# test framework used in this course
+- [Mermaid documentation](https://mermaid.js.org/): the tool that draws the diagrams in these lessons

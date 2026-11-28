@@ -4,70 +4,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "A planner fills 30-minute days in order, never splitting or reordering lessons. The lessons take 20, 20, 10 and 10 minutes. How many days does it use?",
-      "options": ["2 days", "3 days", "4 days", "1 day"],
+      "question": "Warm-up, just guess: what helps most in a system design interview?",
+      "options": [
+        "Reading many design articles",
+        "Building and running designs yourself",
+        "Memorising diagrams of big systems",
+        "Watching recorded mock interviews"
+      ],
       "correct": 1,
-      "explanation": "Day 1 holds the first 20. The second 20 would make 40, so it starts day 2, and the first 10 joins it to make 30. The last 10 would make 40, so it starts day 3. Reordering could fit everything into 2 days, but the planner keeps roadmap order."
+      "explanation": "Reading helps you recognise an idea, but interviews ask you to explain and defend it. Building it yourself is what makes that possible."
     },
     {
       "stage": "check",
-      "question": "Why does the planner put a lesson into an empty day even when the lesson is longer than the budget?",
+      "question": "Which track covers designing WhatsApp?",
       "options": [
-        "Long lessons are optional, so their minutes are not counted",
-        "The budget is only a soft target and is never checked",
-        "It makes the planner run faster on very large roadmaps",
-        "Otherwise a lesson over the budget could never be placed"
+        "HLD (Phases 5 to 9)",
+        "LLD (Phases 1 to 4)",
+        "Start here (Phase 0)",
+        "Interview mode (Phase 10)"
+      ],
+      "correct": 0,
+      "explanation": "WhatsApp is many servers working together, so it's High-Level Design. LLD is about the classes inside one program."
+    },
+    {
+      "stage": "check",
+      "question": "What do you do in the Break It section?",
+      "options": [
+        "Delete the tests to save time",
+        "Rewrite the code in another language",
+        "Change one thing so it fails",
+        "Make the code run faster"
+      ],
+      "correct": 2,
+      "explanation": "You change one thing on purpose and watch it fail. Seeing what goes wrong is how the design sticks."
+    },
+    {
+      "stage": "check",
+      "question": "The daily limit is 35 minutes. A 15-minute lesson is followed by a 20-minute one. Where does the 20-minute lesson go?",
+      "options": [
+        "It's split across two days",
+        "It moves to day 2",
+        "It's skipped",
+        "Day 1, with the first lesson"
       ],
       "correct": 3,
-      "explanation": "If an empty day refused a lesson that is over budget, no day could ever take it. The planner would then have to drop the lesson or loop forever. Letting an empty day accept any lesson guarantees progress."
-    },
-    {
-      "stage": "check",
-      "question": "What does the Break It section ask you to do in every lesson?",
-      "options": [
-        "Cause a failure on purpose and watch what happens",
-        "Delete the tests and confirm the build still passes",
-        "Rewrite the Java version in C# without looking at it",
-        "Benchmark the code and report the slowest method"
-      ],
-      "correct": 0,
-      "explanation": "Break It names one failure to cause, such as a boundary bug, a crashed node or a race, and tells you what to watch for. Seeing a design fail is what makes its safeguards stick."
-    },
-    {
-      "stage": "check",
-      "question": "What must be the same in a lesson's Java and C# versions?",
-      "options": [
-        "Every line, translated word for word between the languages",
-        "Only the class names, since the tests may differ by language",
-        "The classes, test cases and console output they print",
-        "Only the console output, since the design may differ freely"
-      ],
-      "correct": 2,
-      "explanation": "Both versions share the same classes and responsibilities, mirrored test names and identical output, so the docs can show one expected output. The code itself uses each language's own idioms instead of a literal translation."
+      "explanation": "15 + 20 = 35, which is exactly the limit, and exactly the limit still fits. So both lessons go on day 1."
     },
     {
       "stage": "post",
-      "question": "An interviewer asks why your planner used 3 days when 2 were possible. What is the strongest answer?",
+      "question": "An interviewer asks why your planner used 3 days when 2 were possible. What's the best answer?",
       "options": [
-        "Filling in order keeps prerequisites first, at the cost of extra days",
-        "The overflow check in the planner has a bug that still needs fixing",
-        "Two days is impossible because lessons can never be split across days",
-        "Optimal packing always gives the same answer as filling greedily"
+        "There's a bug I still need to fix",
+        "Keeping order costs an extra day",
+        "Two days is impossible here",
+        "Shuffling would also take 3 days"
       ],
-      "correct": 0,
-      "explanation": "Name the trade-off and what it costs. Greedy filling is O(n) and never schedules a lesson before its prerequisites. Tighter packing would need reordering, which breaks that guarantee."
+      "correct": 1,
+      "explanation": "Name the trade-off: shuffling could save a day, but it might put a lesson before one it depends on. You chose order and accepted the extra day."
     },
     {
       "stage": "post",
-      "question": "What breaks if the overflow check becomes usedToday + minutes >= dailyMinutes?",
+      "question": "You change > to >= in the planner. Which case now goes wrong?",
       "options": [
-        "Lessons longer than the budget are silently dropped",
-        "The planner throws when it receives an empty list",
-        "A lesson filling the day exactly moves to the next",
-        "Days are numbered from zero instead of from one"
+        "A lesson longer than the daily limit",
+        "An empty list of lessons",
+        "A lesson that exactly fills the day",
+        "The first lesson of the plan"
       ],
       "correct": 2,
-      "explanation": "With >=, reaching the budget exactly counts as overflowing. So 15 + 20 minutes in a 35-minute day splits into two days. The boundary tests lessonsThatFitExactlyShareOneDay and keepsRoadmapOrderInsteadOfPacking catch it."
+      "explanation": "With >=, hitting the limit exactly counts as not fitting, so that lesson moves to a new day. This is an off-by-one bug at the edge."
     }
   ]
 }
