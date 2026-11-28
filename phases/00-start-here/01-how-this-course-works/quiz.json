@@ -1,0 +1,73 @@
+{
+  "lesson": "01-how-this-course-works",
+  "title": "How this course works",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A planner fills 30-minute days in order, never splitting or reordering lessons. The lessons take 20, 20, 10 and 10 minutes. How many days does it use?",
+      "options": ["2 days", "3 days", "4 days", "1 day"],
+      "correct": 1,
+      "explanation": "Day 1 holds the first 20. The second 20 would make 40, so it starts day 2, and the first 10 joins it to make 30. The last 10 would make 40, so it starts day 3. Reordering could fit everything into 2 days, but the planner keeps roadmap order."
+    },
+    {
+      "stage": "check",
+      "question": "Why does the planner put a lesson into an empty day even when the lesson is longer than the budget?",
+      "options": [
+        "Long lessons are optional, so their minutes are not counted",
+        "The budget is only a soft target and is never checked",
+        "It makes the planner run faster on very large roadmaps",
+        "Otherwise a lesson over the budget could never be placed"
+      ],
+      "correct": 3,
+      "explanation": "If an empty day refused a lesson that is over budget, no day could ever take it. The planner would then have to drop the lesson or loop forever. Letting an empty day accept any lesson guarantees progress."
+    },
+    {
+      "stage": "check",
+      "question": "What does the Break It section ask you to do in every lesson?",
+      "options": [
+        "Cause a failure on purpose and watch what happens",
+        "Delete the tests and confirm the build still passes",
+        "Rewrite the Java version in C# without looking at it",
+        "Benchmark the code and report the slowest method"
+      ],
+      "correct": 0,
+      "explanation": "Break It names one failure to cause, such as a boundary bug, a crashed node or a race, and tells you what to watch for. Seeing a design fail is what makes its safeguards stick."
+    },
+    {
+      "stage": "check",
+      "question": "What must be the same in a lesson's Java and C# versions?",
+      "options": [
+        "Every line, translated word for word between the languages",
+        "Only the class names, since the tests may differ by language",
+        "The classes, test cases and console output they print",
+        "Only the console output, since the design may differ freely"
+      ],
+      "correct": 2,
+      "explanation": "Both versions share the same classes and responsibilities, mirrored test names and identical output, so the docs can show one expected output. The code itself uses each language's own idioms instead of a literal translation."
+    },
+    {
+      "stage": "post",
+      "question": "An interviewer asks why your planner used 3 days when 2 were possible. What is the strongest answer?",
+      "options": [
+        "Filling in order keeps prerequisites first, at the cost of extra days",
+        "The overflow check in the planner has a bug that still needs fixing",
+        "Two days is impossible because lessons can never be split across days",
+        "Optimal packing always gives the same answer as filling greedily"
+      ],
+      "correct": 0,
+      "explanation": "Name the trade-off and what it costs. Greedy filling is O(n) and never schedules a lesson before its prerequisites. Tighter packing would need reordering, which breaks that guarantee."
+    },
+    {
+      "stage": "post",
+      "question": "What breaks if the overflow check becomes usedToday + minutes >= dailyMinutes?",
+      "options": [
+        "Lessons longer than the budget are silently dropped",
+        "The planner throws when it receives an empty list",
+        "A lesson filling the day exactly moves to the next",
+        "Days are numbered from zero instead of from one"
+      ],
+      "correct": 2,
+      "explanation": "With >=, reaching the budget exactly counts as overflowing. So 15 + 20 minutes in a 35-minute day splits into two days. The boundary tests lessonsThatFitExactlyShareOneDay and keepsRoadmapOrderInsteadOfPacking catch it."
+    }
+  ]
+}
